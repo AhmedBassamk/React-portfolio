@@ -1,0 +1,126 @@
+/* شريط نسبة التمرير فوق الـ navbar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  background: #007bff;
+  z-index: 9999;
+  transition: width 0.2s ease;
+}
+
+/* Navbar ثابت */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: var(--navbar-bg);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 9998;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* وضعيات الثيم */
+.navbar.light {
+  --navbar-bg: #ffffffdd;
+  --text-color: #222;
+  --hover-bg: #007bff22;
+  --active-bg: #007bff44;
+  --hover-color: #007bff;
+}
+
+.navbar.dark {
+  --navbar-bg: #121212dd;
+  --text-color: #eee;
+  --hover-bg: #1a73e822;
+  --active-bg: #1a73e844;
+  --hover-color: #1a73e8;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.logo a {
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.logo a:hover {
+  color: var(--hover-color);
+  transform: scale(1.15) rotate(-5deg);
+  text-shadow: 0 0 10px var(--hover-color);
+}
+
+/* قوائم الروابط */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+/* تأثير عند المرور Hover */
+.nav-links li a:hover {
+  color: var(--hover-color);
+}
+
+/* تحديد الرابط النشط */
+.nav-links li a.active {
+  color: var(--hover-color);
+}
+
+/* خط سفلي عند المرور */
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 3px;
+  background-color: var(--hover-color);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after {
+  width: 100%;
+}
+
+/* زر تبديل الثيم */
+.theme-toggle-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  color: var(--hover-color);
+}

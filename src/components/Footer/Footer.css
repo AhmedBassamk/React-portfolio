@@ -1,0 +1,22 @@
+.footer {
+    background-color: #111;
+    color: #ccc;
+    padding: 30px 20px;
+    text-align: center;
+  }
+  
+  .footer p {
+    margin: 0 0 15px;
+  }
+  
+  .social-icons a {
+    color: #ccc;
+    margin: 0 12px;
+    font-size: 1.6rem;
+    transition: color 0.3s;
+  }
+  
+  .social-icons a:hover {
+    color: #007bff;
+  }
+  
